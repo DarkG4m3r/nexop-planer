@@ -95,18 +95,17 @@ function renderSide() {
   const pinsT = feat('pinned') ? S.tasks.filter(t => t.pinned) : [];
   const t = lastSaved ? new Date(lastSaved).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) : '';
   side.innerHTML = `
-  <div class="brandrow">${col ? `<img src="${svgUrl(ICON_SVG)}" alt="nexo.p" style="width:24px;height:25px">` : `<img src="${svgUrl(LOGO_SVG)}" alt="nexo.p" style="height:22px;width:100px">`}
-    <button class="ibtn" data-act="toggleSide" aria-label="${col ? 'Seitenleiste ausklappen' : 'Seitenleiste einklappen'}" title="${col ? 'Ausklappen' : 'Einklappen'}">${ic('panel', 18)}</button></div>
-  <button class="searchbtn" data-act="search" data-tip="Suchen (⌘K)" style="position:relative" aria-label="Suchen">${ic('search', 14)}${col ? '' : '<span>Suchen</span><kbd>⌘K</kbd>'}</button>
+  <div class="brandrow">${col ? `<button class="ibtn brandtog" data-act="toggleSide" aria-label="Seitenleiste ausklappen" data-tip="Ausklappen"><img src="${svgUrl(ICON_SVG)}" alt="nexo.p" style="width:22px;height:23px">${ic('panel', 18)}</button>` : `<img src="${svgUrl(LOGO_SVG)}" alt="nexo.p" style="height:22px;width:100px">
+    <button class="ibtn" data-act="toggleSide" aria-label="Seitenleiste einklappen" title="Einklappen">${ic('panel', 18)}</button>`}</div>
+  <button class="searchbtn" data-act="search" data-tip="Suchen (⌘K)" style="position:relative" aria-label="Suchen">${ic('search', 17)}${col ? '' : '<span>Suchen</span><kbd>⌘K</kbd>'}</button>
   <div class="grp">${NAV.map(([v, l, i]) => `<a class="nav ${navOn(v) ? 'on' : ''}" href="#/${v}" data-tip="${l}">${ic(i, 18)}<span>${l}</span></a>`).join('')}</div>
-  <div class="sep"></div>
-  <div class="grp"><div class="glabel">Schnellzugriff</div>
+  <div class="grp"><div class="sechead"><span>Schnellzugriff</span></div>
     <button class="nav" data-act="newProject" data-tip="Neues Projekt (N)">${ic('pluscircle', 18)}<span>Neues Projekt</span><span class="k">N</span></button>
     <button class="nav" data-act="newTask" data-tip="Neue Aufgabe (A)">${ic('plustask', 18)}<span>Neue Aufgabe</span><span class="k">A</span></button>
     <button class="nav" data-act="newClient" data-tip="Neuer Kunde (K)">${ic('userplus', 18)}<span>Neuer Kunde</span><span class="k">K</span></button></div>
-  ${feat('pinned') ? `<div class="sep"></div><div class="grp pinzone" data-drop="pin"><div class="glabel">${ic('pin', 12)}Fixiert</div>
-    ${pinsP.map(p => `<a class="nav" href="#/projekt/${p.id}" data-tip="${esc(p.name)}">${dot(stage(p.stageId)?.color || '#888', col ? 10 : 8)}<span class="ell" style="flex:1">${esc(p.name)}</span></a>`).join('')}
-    ${pinsT.map(t => `<a class="nav" data-act="openTask" data-id="${t.id}" data-tip="${esc(t.title)}">${ic('check', 14, PRIO[t.prio]?.color || '#888', 2.6)}<span class="ell" style="flex:1">${esc(t.title)}</span></a>`).join('')}
+  ${feat('pinned') ? `<div class="grp pinzone" data-drop="pin"><div class="sechead"><span>${ic('pin', 12)}Fixiert</span></div>
+    ${pinsP.map(p => `<a class="nav" href="#/projekt/${p.id}" data-tip="${esc(p.name)}"><span class="pinmark">${dot(stage(p.stageId)?.color || '#888', 9)}</span><span class="ell" style="flex:1">${esc(p.name)}</span></a>`).join('')}
+    ${pinsT.map(t => `<a class="nav" data-act="openTask" data-id="${t.id}" data-tip="${esc(t.title)}"><span class="pinmark">${ic('check', 14, PRIO[t.prio]?.color || '#888', 2.6)}</span><span class="ell" style="flex:1">${esc(t.title)}</span></a>`).join('')}
     ${!pinsP.length && !pinsT.length ? `<div class="hint">Projekte und Aufgaben mit ${ic('pin', 11)} anheften oder hierher ziehen</div>` : ''}</div>` : ''}
   <div class="sidefoot"><div class="savetxt" title="Daten liegen im Browser dieses Geräts">${dot('#30D158')}<span>Lokal gespeichert${t ? ' · ' + t : ''}</span></div>
     <a class="nav ${navOn('einstellungen') ? 'on' : ''}" href="#/einstellungen" data-tip="Einstellungen">${ic('gear', 18)}<span>Einstellungen</span></a></div>`;

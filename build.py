@@ -10,7 +10,7 @@ def png(size, name):
     (out / name).write_bytes(data); return data
 touch = png(180, 'icon-180.png'); png(192, 'icon-192.png'); png(512, 'icon-512.png')
 (out / 'favicon.svg').write_text(fav)
-js = '\n'.join((src / f).read_text() for f in ['1_core.js', '2_ui.js', '3_views_a.js', '4_views_b.js', '5_views_c.js', '6_actions.js'])
+js = '\n'.join((src / f).read_text() for f in ['1_core.js', '2_ui.js', '3_views_a.js', '4_views_b.js', '5_views_c.js', '6_actions.js', '7_update.js'])
 js = js.replace('%%LOGO%%', logo).replace('%%ICON%%', icon)
 version = re.search(r"APP_VERSION = '([^']+)'", js).group(1)
 html = (src / 'shell.html').read_text().replace('%%CSS%%', (src / 'style.css').read_text()).replace('%%JS%%', js)
@@ -28,12 +28,15 @@ self.addEventListener('install', e => {{ e.waitUntil(caches.open(CACHE).then(c =
 self.addEventListener('activate', e => {{ e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); }});
 // Netz zuerst (immer die neueste Version), ohne Netz aus dem Cache
 self.addEventListener('fetch', e => {{
-  const r = e.request; if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
+  const r = e.request; if (r.method !== 'GET' || new URL(r.url).origin !== location.origin || r.url.includes('version.json')) return;
   e.respondWith(fetch(r).then(res => {{ const copy = res.clone(); caches.open(CACHE).then(c => c.put(r, copy)); return res; }})
     .catch(() => caches.match(r, {{ ignoreSearch: true }}).then(m => m || caches.match('./index.html'))));
 }});
 """)
 (out / '.nojekyll').write_text('')
+# Versionsdatei für den Update-Hinweis
+notes = json.loads((src / 'changelog.json').read_text()).get(version, [])
+(out / 'version.json').write_text(json.dumps({"version": version, "notes": notes}, ensure_ascii=False, indent=2))
 # App-Symbol für die Desktop-App
 (R / 'tauri' / 'app-icon.png').write_bytes(subprocess.run(['rsvg-convert', '-w', '1024', '-h', '1024', str(A / 'favicon.svg')], capture_output=True, check=True).stdout)
 print('Version', version, '·', len(html), 'Bytes')

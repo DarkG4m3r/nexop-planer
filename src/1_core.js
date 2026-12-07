@@ -2,7 +2,7 @@
 /* =========================================================
    nexo.p Projektplaner – Kern: Konstanten, Hilfen, Daten
    ========================================================= */
-const APP_VERSION = '2.0.0';
+const APP_VERSION = '2.1.0';
 const LS_KEY = 'nexop.planer.v2';
 const LS_V1 = 'projektplaner.daten.v1';
 

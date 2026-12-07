@@ -26,24 +26,29 @@ h2{margin:0;font-size:15px;font-weight:600}
 .app{display:flex;min-height:100vh;min-height:100dvh}
 .app.right{flex-direction:row-reverse}
 /* Seitenleiste */
-.side{width:248px;flex:0 0 248px;background:var(--panel);border-right:1px solid var(--line2);padding:16px 12px;display:flex;flex-direction:column;gap:14px;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;overflow-x:hidden}
+.side{width:248px;flex:0 0 248px;background:var(--panel);border-right:1px solid var(--line2);padding:16px 12px;display:flex;flex-direction:column;gap:8px;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;overflow-x:hidden}
 .app.right .side{border-right:0;border-left:1px solid var(--line2)}
 .side>*{flex-shrink:0}
-.side.collapsed{width:64px;flex-basis:64px;align-items:center;padding:16px 10px;gap:10px}
+.side.collapsed{width:64px;flex-basis:64px;align-items:center}
 #sidetip{position:fixed;z-index:500;background:#3A3A3C;color:var(--txt);font-size:12px;padding:4px 10px;border-radius:7px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.4);pointer-events:none}
-.brandrow{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 2px 8px;min-height:32px}
-.side.collapsed .brandrow{flex-direction:column;gap:10px;padding:0}
-.searchbtn{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border:0;border-radius:8px;padding:7px 10px;color:var(--mute);width:100%;text-align:left}
+.brandrow{display:flex;align-items:center;justify-content:space-between;padding:0 0 0 10px;height:36px;width:100%;box-sizing:border-box}
+.brandrow .ibtn{width:36px;height:36px}
+.side.collapsed .brandrow{justify-content:center;padding:0}
+.brandtog{width:40px!important;height:36px!important;display:flex;align-items:center;justify-content:center}.brandtog svg{display:none}.brandtog:hover img,.brandtog:focus-visible img{display:none}.brandtog:hover svg,.brandtog:focus-visible svg{display:block}
+.searchbtn{display:flex;align-items:center;gap:11px;background:rgba(255,255,255,.07);border:0;border-radius:8px;padding:0 10px;height:36px;box-sizing:border-box;margin-bottom:8px;color:var(--mute);width:100%;text-align:left}
 .searchbtn kbd{margin-left:auto;font:inherit;font-size:11px}
-.side.collapsed .searchbtn{width:40px;height:40px;justify-content:center;padding:0}
+.side.collapsed .searchbtn{width:40px;justify-content:center;padding:0}
 .grp{display:flex;flex-direction:column;gap:2px;width:100%}
 .glabel{font-size:11px;font-weight:600;color:var(--mute);padding:0 10px 4px;display:flex;align-items:center;gap:6px}
-.nav{display:flex;align-items:center;gap:11px;padding:7px 10px;border-radius:8px;color:#E5E5EA;min-height:34px;position:relative;border:0;background:none;width:100%;text-align:left;font-size:13px}
+.nav{display:flex;align-items:center;gap:11px;padding:0 10px;border-radius:8px;color:#E5E5EA;height:36px;min-height:36px;box-sizing:border-box;position:relative;border:0;background:none;width:100%;text-align:left;font-size:13px}
 .nav svg{flex:0 0 auto;color:#AEAEB2}
 .nav:hover{background:rgba(255,255,255,.06);color:#E5E5EA}
 .nav.on{background:rgba(226,61,31,.18);color:#fff}.nav.on svg{color:var(--brandtxt)}
 .nav .k{margin-left:auto;font-size:11px;color:var(--mute)}
-.side.collapsed .nav{width:40px;height:38px;min-height:38px;padding:0;justify-content:center}
+.side.collapsed .nav{width:40px;padding:0;justify-content:center}
+.sechead{height:30px;position:relative;display:flex;align-items:flex-end;padding:0 10px 5px;box-sizing:border-box;font-size:11px;font-weight:600;color:var(--mute)}.sechead>span{display:flex;align-items:center;gap:6px}.sechead::before{content:"";position:absolute;top:2px;left:4px;right:4px;height:1px;background:var(--line2)}
+.side.collapsed .sechead>span{display:none}.side.collapsed .sechead::before{left:2px;right:2px}
+.pinmark{width:18px;display:inline-flex;justify-content:center;flex:0 0 auto}
 .side.collapsed .nav>span:not(.dot),.side.collapsed .glabel,.side.collapsed .nav .k,.side.collapsed .hint,.side.collapsed .savetxt{display:none}
 .sep{height:1px;background:var(--line2);width:100%}
 .side.collapsed .sep{width:36px}
@@ -251,6 +256,17 @@ body.noselect{user-select:none;-webkit-user-select:none}
  #toast{bottom:calc(150px + env(safe-area-inset-bottom))}
  .lrow{grid-template-columns:4px minmax(0,1fr) 90px!important}.lrow .h{display:none}
 }
+/* Update-Hinweis */
+#updbox{position:fixed;right:24px;bottom:24px;z-index:450;animation:updin .3s ease}
+@keyframes updin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.updcard{position:relative;width:368px;max-width:calc(100vw - 32px);box-sizing:border-box;background:rgba(44,44,46,.97);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px;box-shadow:0 18px 50px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.3);display:flex;gap:12px}
+.updic{width:40px;height:40px;border-radius:10px;background:#2C2C2E;display:flex;align-items:center;justify-content:center;flex:0 0 auto}.updic.ok{background:rgba(48,209,88,.16)}
+.updt{font-size:14px;font-weight:600}.updx{color:var(--mute);margin-top:3px;line-height:1.45;font-size:13px}
+.updlink{font-size:12px;display:inline-block;margin-top:6px}
+.updb{display:flex;gap:8px;margin-top:12px}.updb .btn{min-height:30px;padding:6px 12px}
+.updclose{position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#AEAEB2;display:flex;align-items:center;justify-content:center;padding:0}
+.updprog{display:flex;align-items:center;gap:10px;margin-top:10px}.updprog span{font-size:11px;color:var(--mute);white-space:nowrap}
+@media (max-width:760px){#updbox{right:16px;left:16px;bottom:96px}.updcard{width:auto}}
 
 </style>
 </head>
@@ -270,7 +286,7 @@ body.noselect{user-select:none;-webkit-user-select:none}
 /* =========================================================
    nexo.p Projektplaner – Kern: Konstanten, Hilfen, Daten
    ========================================================= */
-const APP_VERSION = '2.0.0';
+const APP_VERSION = '2.1.0';
 const LS_KEY = 'nexop.planer.v2';
 const LS_V1 = 'projektplaner.daten.v1';
 
@@ -557,18 +573,17 @@ function renderSide() {
   const pinsT = feat('pinned') ? S.tasks.filter(t => t.pinned) : [];
   const t = lastSaved ? new Date(lastSaved).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) : '';
   side.innerHTML = `
-  <div class="brandrow">${col ? `<img src="${svgUrl(ICON_SVG)}" alt="nexo.p" style="width:24px;height:25px">` : `<img src="${svgUrl(LOGO_SVG)}" alt="nexo.p" style="height:22px;width:100px">`}
-    <button class="ibtn" data-act="toggleSide" aria-label="${col ? 'Seitenleiste ausklappen' : 'Seitenleiste einklappen'}" title="${col ? 'Ausklappen' : 'Einklappen'}">${ic('panel', 18)}</button></div>
-  <button class="searchbtn" data-act="search" data-tip="Suchen (⌘K)" style="position:relative" aria-label="Suchen">${ic('search', 14)}${col ? '' : '<span>Suchen</span><kbd>⌘K</kbd>'}</button>
+  <div class="brandrow">${col ? `<button class="ibtn brandtog" data-act="toggleSide" aria-label="Seitenleiste ausklappen" data-tip="Ausklappen"><img src="${svgUrl(ICON_SVG)}" alt="nexo.p" style="width:22px;height:23px">${ic('panel', 18)}</button>` : `<img src="${svgUrl(LOGO_SVG)}" alt="nexo.p" style="height:22px;width:100px">
+    <button class="ibtn" data-act="toggleSide" aria-label="Seitenleiste einklappen" title="Einklappen">${ic('panel', 18)}</button>`}</div>
+  <button class="searchbtn" data-act="search" data-tip="Suchen (⌘K)" style="position:relative" aria-label="Suchen">${ic('search', 17)}${col ? '' : '<span>Suchen</span><kbd>⌘K</kbd>'}</button>
   <div class="grp">${NAV.map(([v, l, i]) => `<a class="nav ${navOn(v) ? 'on' : ''}" href="#/${v}" data-tip="${l}">${ic(i, 18)}<span>${l}</span></a>`).join('')}</div>
-  <div class="sep"></div>
-  <div class="grp"><div class="glabel">Schnellzugriff</div>
+  <div class="grp"><div class="sechead"><span>Schnellzugriff</span></div>
     <button class="nav" data-act="newProject" data-tip="Neues Projekt (N)">${ic('pluscircle', 18)}<span>Neues Projekt</span><span class="k">N</span></button>
     <button class="nav" data-act="newTask" data-tip="Neue Aufgabe (A)">${ic('plustask', 18)}<span>Neue Aufgabe</span><span class="k">A</span></button>
     <button class="nav" data-act="newClient" data-tip="Neuer Kunde (K)">${ic('userplus', 18)}<span>Neuer Kunde</span><span class="k">K</span></button></div>
-  ${feat('pinned') ? `<div class="sep"></div><div class="grp pinzone" data-drop="pin"><div class="glabel">${ic('pin', 12)}Fixiert</div>
-    ${pinsP.map(p => `<a class="nav" href="#/projekt/${p.id}" data-tip="${esc(p.name)}">${dot(stage(p.stageId)?.color || '#888', col ? 10 : 8)}<span class="ell" style="flex:1">${esc(p.name)}</span></a>`).join('')}
-    ${pinsT.map(t => `<a class="nav" data-act="openTask" data-id="${t.id}" data-tip="${esc(t.title)}">${ic('check', 14, PRIO[t.prio]?.color || '#888', 2.6)}<span class="ell" style="flex:1">${esc(t.title)}</span></a>`).join('')}
+  ${feat('pinned') ? `<div class="grp pinzone" data-drop="pin"><div class="sechead"><span>${ic('pin', 12)}Fixiert</span></div>
+    ${pinsP.map(p => `<a class="nav" href="#/projekt/${p.id}" data-tip="${esc(p.name)}"><span class="pinmark">${dot(stage(p.stageId)?.color || '#888', 9)}</span><span class="ell" style="flex:1">${esc(p.name)}</span></a>`).join('')}
+    ${pinsT.map(t => `<a class="nav" data-act="openTask" data-id="${t.id}" data-tip="${esc(t.title)}"><span class="pinmark">${ic('check', 14, PRIO[t.prio]?.color || '#888', 2.6)}</span><span class="ell" style="flex:1">${esc(t.title)}</span></a>`).join('')}
     ${!pinsP.length && !pinsT.length ? `<div class="hint">Projekte und Aufgaben mit ${ic('pin', 11)} anheften oder hierher ziehen</div>` : ''}</div>` : ''}
   <div class="sidefoot"><div class="savetxt" title="Daten liegen im Browser dieses Geräts">${dot('#30D158')}<span>Lokal gespeichert${t ? ' · ' + t : ''}</span></div>
     <a class="nav ${navOn('einstellungen') ? 'on' : ''}" href="#/einstellungen" data-tip="Einstellungen">${ic('gear', 18)}<span>Einstellungen</span></a></div>`;
@@ -1637,6 +1652,101 @@ document.addEventListener('mouseover', e => {
 /* Start */
 if (!location.hash) history.replaceState(null, '', '#/dashboard');
 render();
+
+/* =========================================================
+   Update-Hinweis (unten rechts)
+   A) neue App-Version auf GitHub Pages  -> „Jetzt neu laden“
+   B) neue Desktop-Version (Tauri-Updater) -> Installieren, Fortschritt, Neu starten
+   ========================================================= */
+const UPD = { shown: null, update: null, dismissed: new Set() };
+const verCmp = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); } return 0; };
+const TAURI = () => window.__TAURI__;
+
+function updBox(html) {
+  let b = $('#updbox');
+  if (!html) { b?.remove(); UPD.shown = null; return; }
+  if (!b) { b = document.createElement('div'); b.id = 'updbox'; b.setAttribute('role', 'status'); document.body.appendChild(b); }
+  b.innerHTML = html;
+}
+const updIcon = ok => ok
+  ? `<span class="updic ok">${ic('check', 20, '#30D158', 2.6)}</span>`
+  : `<span class="updic"><img src="${svgUrl(ICON_SVG)}" alt="" style="width:21px;height:22px"></span>`;
+function updCard({ title, text, extra = '', buttons = '', close = true, ok = false }) {
+  return `<div class="updcard">${updIcon(ok)}<div style="flex:1;min-width:0;padding-right:18px"><div class="updt">${title}</div><div class="updx">${text}</div>${extra}<div class="updb">${buttons}</div></div>
+    ${close ? `<button class="updclose" data-act="updLater" aria-label="Schließen">${ic('x', 12, 'currentColor', 2.4)}</button>` : ''}</div>`;
+}
+
+function showWebUpdate(v, notes) {
+  UPD.shown = { kind: 'web', v, notes };
+  updBox(updCard({
+    title: 'Neue Version verfügbar', text: `nexo.p ${esc(v)}${notes?.length ? ' · ' + esc(notes[0]) : ''}`,
+    extra: notes?.length ? `<a href="#" data-act="updNotes" class="updlink">Was ist neu?</a>` : '',
+    buttons: `<button class="btn" data-act="updLater">Später</button><button class="btn p" data-act="updReload">Jetzt neu laden</button>`
+  }));
+}
+function showAppUpdate(u) {
+  UPD.update = u; UPD.shown = { kind: 'app', v: u.version, notes: u.body ? u.body.split('\n').filter(Boolean) : [] };
+  const sys = navigator.userAgent.includes('Mac') ? 'Mac' : 'Windows';
+  updBox(updCard({
+    title: 'Desktop-Update verfügbar', text: `nexo.p für ${sys} ${esc(u.version)}. Die App startet danach neu – deine Daten bleiben erhalten.`,
+    extra: `<a href="#" data-act="updNotes" class="updlink">Was ist neu?</a>`,
+    buttons: `<button class="btn" data-act="updLater">Später</button><button class="btn p" data-act="updInstall">Installieren</button>`
+  }));
+}
+async function installAppUpdate() {
+  const u = UPD.update; if (!u) return;
+  let total = 0, got = 0;
+  const draw = () => updBox(updCard({
+    title: 'Update wird geladen …', text: `nexo.p ${esc(u.version)}`, close: false,
+    extra: `<div class="updprog"><div class="bar" style="height:6px"><i style="width:${total ? Math.round(got / total * 100) : 5}%;background:var(--brandtxt)"></i></div><span>${total ? `${(got / 1048576).toFixed(0)} / ${(total / 1048576).toFixed(0)} MB` : ''}</span></div>`,
+    buttons: `<button class="btn" data-act="updHide">Im Hintergrund</button>`
+  }));
+  draw();
+  try {
+    await u.downloadAndInstall(ev => {
+      if (ev.event === 'Started') total = ev.data.contentLength || 0;
+      else if (ev.event === 'Progress') { got += ev.data.chunkLength; if ($('#updbox')) draw(); }
+    });
+    updBox(updCard({
+      ok: true, title: 'Bereit zum Neustart', text: `Version ${esc(u.version)} ist installiert. Neu starten, um sie zu verwenden.`,
+      buttons: `<button class="btn" data-act="updLater">Beim nächsten Start</button><button class="btn p" data-act="updRestart">Neu starten</button>`
+    }));
+  } catch (e) {
+    updBox(updCard({ title: 'Update fehlgeschlagen', text: 'Bitte später erneut versuchen oder die neue Version von GitHub laden.', buttons: `<button class="btn" data-act="updLater">OK</button>` }));
+  }
+}
+
+async function checkUpdates() {
+  if (UPD.shown || !/^https?:/.test(location.protocol)) return;
+  // B) Desktop-Hülle (nur in der Mac-/Windows-App)
+  try {
+    const up = TAURI()?.updater;
+    if (up) { const u = await up.check(); if (u && !UPD.dismissed.has('app' + u.version)) { showAppUpdate(u); return; } }
+  } catch {}
+  // A) neue App-Version auf GitHub Pages
+  try {
+    const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return;
+    const j = await r.json();
+    if (j.version && verCmp(j.version, APP_VERSION) > 0 && !UPD.dismissed.has('web' + j.version)) showWebUpdate(j.version, j.notes || []);
+  } catch {}
+}
+
+Object.assign(ACT, {
+  updLater() { if (UPD.shown) UPD.dismissed.add(UPD.shown.kind + UPD.shown.v); updBox(null); },
+  updHide() { $('#updbox')?.remove(); },
+  updReload() { location.reload(); },
+  updInstall() { installAppUpdate(); },
+  async updRestart() { try { await TAURI()?.process?.relaunch(); } catch { location.reload(); } },
+  updNotes() {
+    const s = UPD.shown; if (!s) return;
+    openModal(`<div class="dlg" style="width:min(440px,100%)"><h2>Neu in Version ${esc(s.v)}</h2>
+      <ul style="margin:0;padding-left:20px;line-height:1.7;color:var(--txt2)">${(s.notes.length ? s.notes : ['Verbesserungen und Fehlerbehebungen']).map(n => `<li>${esc(n.replace(/^[-*•]\s*/, ''))}</li>`).join('')}</ul>
+      <div class="dlgact"><button class="btn p" data-act="closeModal">OK</button></div></div>`);
+  },
+});
+
+setTimeout(checkUpdates, 8000);
+setInterval(checkUpdates, 60 * 60 * 1000);
 
 </script>
 <script>
