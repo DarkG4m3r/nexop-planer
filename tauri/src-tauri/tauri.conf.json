@@ -1,0 +1,31 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "nexo.p Projektplaner",
+  "version": "2.0.0",
+  "identifier": "com.nexop.projektplaner",
+  "build": {
+    "frontendDist": "https://darkg4m3r.github.io/nexop-planer/"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "nexo.p Projektplaner",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 900,
+        "minHeight": 600,
+        "center": true
+      }
+    ],
+    "security": { "csp": null }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["app", "dmg", "nsis"],
+    "category": "Productivity",
+    "shortDescription": "Projektplaner für nexo.p",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "macOS": { "signingIdentity": "-", "minimumSystemVersion": "11.0" },
+    "windows": { "nsis": { "languages": ["German"], "installMode": "currentUser" } }
+  }
+}
