@@ -42,6 +42,8 @@ jobs:
       - uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ''
         with:
           projectPath: tauri
           tauriScript: npm run tauri
@@ -50,7 +52,8 @@ jobs:
           releaseBody: |
             Mac: die .dmg herunterladen, öffnen und die App in „Programme“ ziehen. Beim ersten Start: Systemeinstellungen › Datenschutz & Sicherheit › „Trotzdem öffnen“.
             Windows: die …setup.exe herunterladen und ausführen. Bei der SmartScreen-Warnung „Weitere Informationen › Trotzdem ausführen“.
-            Die App lädt immer die aktuelle Online-Version – Inhalte und Funktionen aktualisieren sich von selbst.
+            Die App lädt immer die aktuelle Online-Version. Neue Desktop-Versionen meldet die App selbst unten rechts.
           releaseDraft: false
           prerelease: false
+          includeUpdaterJson: true
           args: ${{ matrix.args }}

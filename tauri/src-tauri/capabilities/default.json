@@ -1,0 +1,8 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Erlaubt der Online-Version, nach Desktop-Updates zu suchen und die App neu zu starten",
+  "windows": ["main"],
+  "remote": { "urls": ["https://darkg4m3r.github.io/*"] },
+  "permissions": ["core:default", "updater:default", "process:allow-restart"]
+}
