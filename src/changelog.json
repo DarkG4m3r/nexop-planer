@@ -1,4 +1,9 @@
 {
+  "2.2.0": [
+    "Kurze Startanimation beim Öffnen (abschaltbar in Einstellungen › Darstellung)",
+    "Seitenleiste klappt weich ein und aus",
+    "Eingeklappt: Klick auf das nexo.p-Zeichen klappt die Leiste aus"
+  ],
   "2.1.0": [
     "Seitenleiste: Symbole bleiben beim Ein- und Ausklappen auf gleicher Höhe",
     "Hinweis unten rechts, sobald eine neue Version verfügbar ist",

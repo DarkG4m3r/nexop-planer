@@ -168,6 +168,7 @@ VIEWS.einstellungen = () => {
   const st = S.settings;
   const darst = () => srow('Seitenleiste', `<div class="seg sm"><button class="${st.side === 'left' ? 'on' : ''}" data-act="setSide" data-v="left">Links</button><button class="${st.side === 'right' ? 'on' : ''}" data-act="setSide" data-v="right">Rechts</button></div>`, 'Standard: links')
     + srow('Seitenleiste eingeklappt', tog(st.collapsed, 'toggleSetting', 'data-k="collapsed"'), 'Nur Icons, Namen beim Darüberfahren')
+    + srow('Startanimation', tog(st.splash !== false, 'toggleSetting', 'data-k="splash"'), 'Kurzes nexo.p-Logo beim Öffnen der App')
     + srow('Kompakte Zeilen', tog(st.compact, 'toggleSetting', 'data-k="compact"'), 'Zeitplan zeigt mehr Projekte auf einmal');
   const stadien = () => S.stages.map((s, i) => `<div class="srow" style="gap:8px;justify-content:flex-start">
       <button class="ibtn" data-act="stageMove" data-id="${s.id}" data-d="-1" ${i === 0 ? 'disabled style="opacity:.25"' : ''} aria-label="Nach oben">${ic('up', 14)}</button><button class="ibtn" data-act="stageMove" data-id="${s.id}" data-d="1" ${i === S.stages.length - 1 ? 'disabled style="opacity:.25"' : ''} aria-label="Nach unten">${ic('down', 14)}</button>

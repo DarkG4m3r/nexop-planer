@@ -14,6 +14,7 @@ js = '\n'.join((src / f).read_text() for f in ['1_core.js', '2_ui.js', '3_views_
 js = js.replace('%%LOGO%%', logo).replace('%%ICON%%', icon)
 version = re.search(r"APP_VERSION = '([^']+)'", js).group(1)
 html = (src / 'shell.html').read_text().replace('%%CSS%%', (src / 'style.css').read_text()).replace('%%JS%%', js)
+html = html.replace('%%LOGOURL%%', 'data:image/svg+xml;base64,' + base64.b64encode((A / 'logo_negativ.svg').read_bytes()).decode())
 html = html.replace('%%TOUCHICON%%', 'icon-180.png').replace('%%FAVICON%%', 'favicon.svg')
 (out / 'index.html').write_text(html)
 (out / 'manifest.webmanifest').write_text(json.dumps({

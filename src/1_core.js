@@ -2,7 +2,7 @@
 /* =========================================================
    nexo.p Projektplaner – Kern: Konstanten, Hilfen, Daten
    ========================================================= */
-const APP_VERSION = '2.1.0';
+const APP_VERSION = '2.2.0';
 const LS_KEY = 'nexop.planer.v2';
 const LS_V1 = 'projektplaner.daten.v1';
 
@@ -60,7 +60,7 @@ function rel(s) { const n = diffDays(today(), s); if (n === 0) return 'heute'; i
    Zustand
    ========================================================= */
 function defaultSettings() {
-  return { side: 'left', collapsed: false, compact: false, dueDays: 7, upcomingDays: 30, dash: DASH_CARDS.map(([id]) => ({ id, on: true })),
+  return { side: 'left', collapsed: false, compact: false, splash: true, dueDays: 7, upcomingDays: 30, dash: DASH_CARDS.map(([id]) => ({ id, on: true })),
     showWaiting: true, showIce: true, feat: { ice: true, actual: true, pinned: true }, ganttZoom: 'monat', ganttWeekends: true,
     statusView: 'kanban', projView: 'tabelle', savedFilters: [], open: { darst: true, stadien: true } };
 }

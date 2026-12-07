@@ -95,9 +95,9 @@ function renderSide() {
   const pinsT = feat('pinned') ? S.tasks.filter(t => t.pinned) : [];
   const t = lastSaved ? new Date(lastSaved).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) : '';
   side.innerHTML = `
-  <div class="brandrow">${col ? `<button class="ibtn brandtog" data-act="toggleSide" aria-label="Seitenleiste ausklappen" data-tip="Ausklappen"><img src="${svgUrl(ICON_SVG)}" alt="nexo.p" style="width:22px;height:23px">${ic('panel', 18)}</button>` : `<img src="${svgUrl(LOGO_SVG)}" alt="nexo.p" style="height:22px;width:100px">
-    <button class="ibtn" data-act="toggleSide" aria-label="Seitenleiste einklappen" title="Einklappen">${ic('panel', 18)}</button>`}</div>
-  <button class="searchbtn" data-act="search" data-tip="Suchen (⌘K)" style="position:relative" aria-label="Suchen">${ic('search', 17)}${col ? '' : '<span>Suchen</span><kbd>⌘K</kbd>'}</button>
+  <div class="brandrow"><button class="brandbtn" data-act="brandClick" aria-label="${col ? 'Seitenleiste ausklappen' : 'Dashboard'}"${col ? ' data-tip="Ausklappen"' : ''}><img class="brandlogo" src="${svgUrl(LOGO_SVG)}" alt="nexo.p">${ic('panel', 18)}</button>
+    <button class="ibtn sidetog" data-act="toggleSide" aria-label="Seitenleiste einklappen" title="Einklappen">${ic('panel', 18)}</button></div>
+  <button class="searchbtn" data-act="search" data-tip="Suchen (⌘K)" style="position:relative" aria-label="Suchen">${ic('search', 17)}<span class="lbl">Suchen</span><kbd class="lbl">⌘K</kbd></button>
   <div class="grp">${NAV.map(([v, l, i]) => `<a class="nav ${navOn(v) ? 'on' : ''}" href="#/${v}" data-tip="${l}">${ic(i, 18)}<span>${l}</span></a>`).join('')}</div>
   <div class="grp"><div class="sechead"><span>Schnellzugriff</span></div>
     <button class="nav" data-act="newProject" data-tip="Neues Projekt (N)">${ic('pluscircle', 18)}<span>Neues Projekt</span><span class="k">N</span></button>

@@ -79,7 +79,13 @@ function moveProjectToStage(p, sid) { if (p.stageId === sid) return false; p.sta
 
 const ACT = {
   fabMenu: el => openPop(el, () => `<button class="mi" data-act="newProject">${ic('pluscircle', 15)}Neues Projekt</button><button class="mi" data-act="newTask">${ic('plustask', 15)}Neue Aufgabe</button><button class="mi" data-act="newClient">${ic('userplus', 15)}Neuer Kunde</button>`),
-  toggleSide: () => { S.settings.collapsed = !S.settings.collapsed; commit(); },
+  toggleSide: () => {
+    S.settings.collapsed = !S.settings.collapsed; save();
+    $('#sidetip')?.classList.add('hidden');
+    const side = $('#side'); side.classList.toggle('collapsed', S.settings.collapsed);
+    clearTimeout(ui.sideT); ui.sideT = setTimeout(render, 330);
+  },
+  brandClick: () => { if (S.settings.collapsed) ACT.toggleSide(); else go('#/dashboard'); },
   search: () => openSearch(),
   searchGo: el => searchGo(+el.dataset.i),
   newProject: el => dlgNewProject({ stageId: el.dataset.stage, clientId: el.dataset.client }),

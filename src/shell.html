@@ -18,6 +18,18 @@
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><div class="spw"><img class="spm" src="%%LOGOURL%%" alt=""></div></div>
+<script>
+(function () {
+  var s = document.getElementById('splash'), off = false;
+  try { off = (JSON.parse(localStorage.getItem('nexop.planer.v2') || '{}').settings || {}).splash === false; } catch (e) {}
+  try { if (sessionStorage.getItem('nexop.splash')) off = true; sessionStorage.setItem('nexop.splash', '1'); } catch (e) {}
+  if (off) { s.remove(); return; }
+  document.documentElement.classList.add('splashing');
+  var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(function () { s.remove(); document.documentElement.classList.remove('splashing'); }, rm ? 600 : 1400);
+})();
+</script>
 <div class="app">
   <nav class="side" id="side" aria-label="Hauptnavigation"></nav>
   <main id="view"></main>

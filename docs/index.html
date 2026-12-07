@@ -26,38 +26,48 @@ h2{margin:0;font-size:15px;font-weight:600}
 .app{display:flex;min-height:100vh;min-height:100dvh}
 .app.right{flex-direction:row-reverse}
 /* Seitenleiste */
-.side{width:248px;flex:0 0 248px;background:var(--panel);border-right:1px solid var(--line2);padding:16px 12px;display:flex;flex-direction:column;gap:8px;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;overflow-x:hidden}
+.side{width:248px;flex:0 0 248px;background:var(--panel);border-right:1px solid var(--line2);padding:16px 12px;display:flex;flex-direction:column;gap:8px;transition:width .3s var(--ease),flex-basis .3s var(--ease);position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;overflow-x:hidden}
 .app.right .side{border-right:0;border-left:1px solid var(--line2)}
 .side>*{flex-shrink:0}
-.side.collapsed{width:64px;flex-basis:64px;align-items:center}
+.side.collapsed{width:64px;flex-basis:64px}
+:root{--ease:cubic-bezier(.32,.72,0,1)}
 #sidetip{position:fixed;z-index:500;background:#3A3A3C;color:var(--txt);font-size:12px;padding:4px 10px;border-radius:7px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.4);pointer-events:none}
-.brandrow{display:flex;align-items:center;justify-content:space-between;padding:0 0 0 10px;height:36px;width:100%;box-sizing:border-box}
+.brandrow{display:flex;align-items:center;justify-content:space-between;height:36px;width:100%;box-sizing:border-box}
 .brandrow .ibtn{width:36px;height:36px}
-.side.collapsed .brandrow{justify-content:center;padding:0}
-.brandtog{width:40px!important;height:36px!important;display:flex;align-items:center;justify-content:center}.brandtog svg{display:none}.brandtog:hover img,.brandtog:focus-visible img{display:none}.brandtog:hover svg,.brandtog:focus-visible svg{display:block}
-.searchbtn{display:flex;align-items:center;gap:11px;background:rgba(255,255,255,.07);border:0;border-radius:8px;padding:0 10px;height:36px;box-sizing:border-box;margin-bottom:8px;color:var(--mute);width:100%;text-align:left}
+.brandbtn{position:relative;height:36px;padding:0 0 0 9px;border:0;background:none;border-radius:8px;display:flex;align-items:center;flex:0 0 auto;cursor:pointer}
+.brandlogo{height:22px;width:100px;flex:0 0 auto;clip-path:inset(0 0 0 0);transition:clip-path .3s var(--ease),opacity .15s}
+.brandbtn svg{position:absolute;left:11px;top:9px;color:var(--txt);opacity:0;transition:opacity .15s}
+.side.collapsed .brandbtn{width:40px;padding:0 0 0 9px;overflow:hidden}
+.side.collapsed .brandlogo{clip-path:inset(0 79% 0 0)}
+.side.collapsed .brandbtn:hover,.side.collapsed .brandbtn:focus-visible{background:rgba(255,255,255,.08)}
+.side.collapsed .brandbtn:hover .brandlogo,.side.collapsed .brandbtn:focus-visible .brandlogo{opacity:0}
+.side.collapsed .brandbtn:hover svg,.side.collapsed .brandbtn:focus-visible svg{opacity:1}
+.sidetog{transition:opacity .15s .15s}
+.side.collapsed .sidetog{opacity:0;pointer-events:none;transition-delay:0s}
+/* Beschriftungen: beim Einklappen zuerst weg, beim Ausklappen zuletzt da */
+.side .lbl,.side .nav>span:not(.pinmark),.side .nav .k,.side .sechead>span,.side .hint,.side .savetxt{transition:opacity .12s .17s;white-space:nowrap}
+.side.collapsed .lbl,.side.collapsed .nav>span:not(.pinmark),.side.collapsed .nav .k,.side.collapsed .sechead>span,.side.collapsed .hint,.side.collapsed .savetxt{opacity:0;pointer-events:none;transition-delay:0s;transition-duration:.08s}
+.hint{width:200px;white-space:normal!important}
+.searchbtn{display:flex;overflow:hidden;white-space:nowrap;align-items:center;gap:11px;background:rgba(255,255,255,.07);border:0;border-radius:8px;padding:0 11px;height:36px;box-sizing:border-box;margin-bottom:8px;color:var(--mute);width:100%;text-align:left}
 .searchbtn kbd{margin-left:auto;font:inherit;font-size:11px}
-.side.collapsed .searchbtn{width:40px;justify-content:center;padding:0}
+
 .grp{display:flex;flex-direction:column;gap:2px;width:100%}
 .glabel{font-size:11px;font-weight:600;color:var(--mute);padding:0 10px 4px;display:flex;align-items:center;gap:6px}
-.nav{display:flex;align-items:center;gap:11px;padding:0 10px;border-radius:8px;color:#E5E5EA;height:36px;min-height:36px;box-sizing:border-box;position:relative;border:0;background:none;width:100%;text-align:left;font-size:13px}
+.nav{overflow:hidden;white-space:nowrap;display:flex;align-items:center;gap:11px;padding:0 11px;border-radius:8px;color:#E5E5EA;height:36px;min-height:36px;box-sizing:border-box;position:relative;border:0;background:none;width:100%;text-align:left;font-size:13px}
 .nav svg{flex:0 0 auto;color:#AEAEB2}
 .nav:hover{background:rgba(255,255,255,.06);color:#E5E5EA}
 .nav.on{background:rgba(226,61,31,.18);color:#fff}.nav.on svg{color:var(--brandtxt)}
 .nav .k{margin-left:auto;font-size:11px;color:var(--mute)}
-.side.collapsed .nav{width:40px;padding:0;justify-content:center}
 .sechead{height:30px;position:relative;display:flex;align-items:flex-end;padding:0 10px 5px;box-sizing:border-box;font-size:11px;font-weight:600;color:var(--mute)}.sechead>span{display:flex;align-items:center;gap:6px}.sechead::before{content:"";position:absolute;top:2px;left:4px;right:4px;height:1px;background:var(--line2)}
-.side.collapsed .sechead>span{display:none}.side.collapsed .sechead::before{left:2px;right:2px}
+.sechead::before{transition:left .3s var(--ease),right .3s var(--ease)}.side.collapsed .sechead::before{left:2px;right:2px}
 .pinmark{width:18px;display:inline-flex;justify-content:center;flex:0 0 auto}
-.side.collapsed .nav>span:not(.dot),.side.collapsed .glabel,.side.collapsed .nav .k,.side.collapsed .hint,.side.collapsed .savetxt{display:none}
 .sep{height:1px;background:var(--line2);width:100%}
-.side.collapsed .sep{width:36px}
 .pinzone{border-radius:10px;padding:2px;transition:background .15s}
 .pinzone.over{background:rgba(226,61,31,.14);outline:2px dashed var(--brandtxt);outline-offset:-2px}
 .hint{font-size:11px;color:#8E8E93;padding:2px 10px}
 .sidefoot{margin-top:auto;display:flex;flex-direction:column;gap:4px;width:100%}
 .savetxt{display:flex;align-items:center;gap:8px;padding:4px 10px;font-size:12px;color:#AEAEB2}
-.side.collapsed .sidefoot{align-items:center}
+
 /* Inhalt */
 #view{flex:1;min-width:0;padding:28px 36px 60px;display:flex;flex-direction:column;gap:20px}
 .top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
@@ -140,10 +150,10 @@ table.tb{width:100%;border-collapse:collapse}
 .col{flex:0 0 250px;background:var(--panel);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;max-height:calc(100vh - 200px)}
 .col.hover,.drop.hover{border-color:var(--brandtxt)!important;background:#262022}
 .colh{display:flex;align-items:center;gap:8px;padding:12px 14px;font-weight:600}
-.colb{display:flex;flex-direction:column;gap:8px;padding:0 10px 10px;overflow-y:auto;min-height:50px}
+.colb{display:flex;flex-direction:column;gap:8px;transition:width .3s var(--ease),flex-basis .3s var(--ease);padding:0 10px 10px;overflow-y:auto;min-height:50px}
 .fold{flex:0 0 44px;background:var(--panel);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 0;color:#E5E5EA;font-weight:600}
 .fold span.v{writing-mode:vertical-rl}
-.kcard{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px 12px;display:flex;flex-direction:column;gap:8px;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline:0;border-left-width:3px}
+.kcard{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px 12px;display:flex;flex-direction:column;gap:8px;transition:width .3s var(--ease),flex-basis .3s var(--ease);cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline:0;border-left-width:3px}
 .kcard:hover{border-color:var(--line2)}
 .kcard:focus-visible{box-shadow:0 0 0 3px rgba(226,61,31,.5)}
 .kmeta{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mute);flex-wrap:wrap}
@@ -267,10 +277,32 @@ body.noselect{user-select:none;-webkit-user-select:none}
 .updclose{position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#AEAEB2;display:flex;align-items:center;justify-content:center;padding:0}
 .updprog{display:flex;align-items:center;gap:10px;margin-top:10px}.updprog span{font-size:11px;color:var(--mute);white-space:nowrap}
 @media (max-width:760px){#updbox{right:16px;left:16px;bottom:96px}.updcard{width:auto}}
+/* Startanimation (nur beim Öffnen der App) */
+#splash{position:fixed;inset:0;z-index:9999;background:#141416;display:flex;align-items:center;justify-content:center;animation:spOut .3s var(--ease) 1s both;pointer-events:none}
+#splash .spm{height:44px;width:200px;display:block;transform-origin:22px 22px;animation:spMark .5s var(--ease) both,spWord .44s var(--ease) .28s both}
+html.splashing .app{animation:spApp .3s var(--ease) 1s both}
+@keyframes spMark{0%{opacity:0;transform:scale(.72) rotate(-60deg)}64%{opacity:1;transform:scale(1.04) rotate(4deg)}100%{opacity:1;transform:none}}
+@keyframes spWord{from{clip-path:inset(0 79% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes spOut{to{opacity:0;transform:scale(1.08);filter:blur(6px);visibility:hidden}}
+@keyframes spApp{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#splash{animation:spOut .2s ease .35s both}#splash .spm{animation:none}html.splashing .app{animation:spApp .2s ease .35s both}.side,.side *{transition:none!important}}
+.searchbtn svg{flex:0 0 auto}
 
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><div class="spw"><img class="spm" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDI4My40NiA2Mi42MiI+CjxnPgo8cGF0aCBmaWxsPSIjZmZmIiBkPSJNOTMuMjYsMTEuNDljLTQuOTUsMC04LjcsMS44Ny0xMC43OCw1LjAydi0zLjk1aC0xMC40NHYzNy4zNGgxMC40NHYtMTkuNTRjMC02LjAyLDIuNTQtOS4xLDcuMy05LjFzNy4wOSwzLjA4LDcuMDksOS4xdjE5LjU0aDEwLjQ0di0yMC4yMWMwLTExLjg0LTUuMDItMTguMi0xNC4wNS0xOC4yWiIvPgo8cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTMyLjM3LDQyLjQ3Yy00Ljk1LDAtOC4xNy0zLjIxLTguNTctOC4zN2gyNy43MXYtMy4yMWMwLTExLjY0LTcuNS0xOS40MS0xOS4zNC0xOS40MXMtMTkuMzQsNy45LTE5LjM0LDE5Ljc0LDcuNjksMTkuNzQsMTkuNDEsMTkuNzRjOS4xNywwLDE2LjM5LTUuMDksMTguNTQtMTIuMThoLTExLjExYy0xLjE0LDIuMjgtMy45NSwzLjY4LTcuMjksMy42OFpNMTMyLjE3LDE5Ljk5YzQuNDgsMCw3LjcsMi43NCw4LjMsNi45NmgtMTYuNTNjLjc0LTQuMjIsMy44OC02Ljk2LDguMjMtNi45NloiLz4KPHBvbHlnb24gZmlsbD0iI2ZmZiIgcG9pbnRzPSIxOTEuMDEgMTIuNDkgMTc5LjE3IDEyLjQ5IDE3MS43NCAyMy4xMyAxNjQuMzEgMTIuNDkgMTUyIDEyLjQ5IDE2NC43OCAzMC41NiAxNTEuNCA0OS45IDE2My4xNyA0OS45IDE3MS4yMSAzOC40NiAxNzkuMjQgNDkuOSAxOTEuNTUgNDkuOSAxNzguMDMgMzAuODkgMTkxLjAxIDEyLjQ5Ii8+CjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0yMzEuMTEsMzQuOTFjLjE4LTEuMTguMjgtMi40MS4yOC0zLjY4LDAtMTEuNTgtNy4zNi0xOS43NC0xOS44MS0xOS43NHMtMTkuODgsOC4xNy0xOS44OCwxOS43NCw3LjM2LDE5Ljc0LDE5Ljg4LDE5Ljc0YzUuMjQsMCw5LjU2LTEuNDYsMTIuODMtNC0uMzYtLjk4LS41OC0yLjA0LS41OC0zLjE2LDAtNC41NywzLjAzLTguMTQsNy4yOC04LjlaTTIxMS41OCw0MS40Yy01LjU2LDAtOC45Ny0zLjg4LTguOTctMTAuMTdzMy40MS0xMC4yNCw4Ljk3LTEwLjI0LDguOSwzLjg4LDguOSwxMC4yNC0zLjQxLDEwLjE3LTguOSwxMC4xN1oiLz4KPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTIzMi44MywzNy4wNWMtLjgsMC0xLjU0LjE1LTIuMjIuMzctMi43MS44OC00LjQ3LDMuMzQtNC40Nyw2LjM5LDAsLjUuMDYuOTkuMTYsMS40Ny42MiwzLDMuMTMsNS4yOSw2LjUzLDUuMjksNC4wMiwwLDYuNjktMy4wOCw2LjY5LTYuNzZzLTIuNjgtNi43Ni02LjY5LTYuNzZaIi8+CjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0yNjYuNzMsMTEuNDljLTQuNzUsMC04LjgzLDEuOTQtMTEuMzgsNS4xNXYtNC4wOGgtMTAuNDR2NTAuMDZoMTAuNDR2LTE2Ljg3YzIuNTQsMy4yMSw2LjYzLDUuMjIsMTEuMzgsNS4yMiw5LjkxLDAsMTYuNzMtNy4yOSwxNi43My0xOS43NHMtNi44My0xOS43NC0xNi43My0xOS43NFpNMjYzLjcyLDQxLjRjLTUuMjksMC04Ljc3LTMuOTUtOC43Ny0xMC4xN3MzLjQ4LTEwLjI0LDguNzctMTAuMjQsOC43Niw0LjAyLDguNzYsMTAuMjQtMy40MSwxMC4xNy04Ljc2LDEwLjE3WiIvPgo8L2c+CjxnPgo8cGF0aCBmaWxsPSIjZTIzZDFmIiBkPSJNNi4wNCw1Mi4wNEwwLDQxLjZsMTUuMjMtOC43OC4wOC0zLjE3TC4wNSwyMC44NGw2LjAyLTEwLjQ0LDEwLjU1LDYuMDljNS4xOCwzLjE4LDcuOTIsOC42NSw3LjQzLDE0Ljc3LjQyLDUuNjUtMS45MSwxMS4zNy02Ljg2LDE0LjI3bC0xMS4xNSw2LjUyWiIvPgo8cGF0aCBmaWxsPSIjZTIzZDFmIiBkPSJNMzYuMTIsNDQuODF2MTcuNjRzLTEyLjA0LDAtMTIuMDQsMGwuMDUtMTIuNjljLjAyLTUuOTQsMy44My0xMC45LDkuMDctMTMuNCw0LjktMy4zMywxMC45NS0zLjc3LDE2LjE3LS45N2wxMC43NCw2LjE5LTYuMDIsMTAuNDMtMTUuMjYtOC43OS0yLjcxLDEuNThaIi8+CjxwYXRoIGZpbGw9IiNlMjNkMWYiIGQ9Ik01NC4xLDEwLjM4bDYuMDUsMTAuNC0xMC45NSw2LjM0Yy01LjMxLDIuNzEtMTEuNCwyLjItMTYuMjUtMS4yNC01Ljc3LTIuNzMtOS4yMS04LjUtOC44OC0xNC45MlYwczEyLjA0LDAsMTIuMDQsMHYxNy42MXMyLjcsMS41NywyLjcsMS41N2wxNS4yOC04LjgxWiIvPgo8L2c+Cjwvc3ZnPg==" alt=""></div></div>
+<script>
+(function () {
+  var s = document.getElementById('splash'), off = false;
+  try { off = (JSON.parse(localStorage.getItem('nexop.planer.v2') || '{}').settings || {}).splash === false; } catch (e) {}
+  try { if (sessionStorage.getItem('nexop.splash')) off = true; sessionStorage.setItem('nexop.splash', '1'); } catch (e) {}
+  if (off) { s.remove(); return; }
+  document.documentElement.classList.add('splashing');
+  var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(function () { s.remove(); document.documentElement.classList.remove('splashing'); }, rm ? 600 : 1400);
+})();
+</script>
 <div class="app">
   <nav class="side" id="side" aria-label="Hauptnavigation"></nav>
   <main id="view"></main>
@@ -286,7 +318,7 @@ body.noselect{user-select:none;-webkit-user-select:none}
 /* =========================================================
    nexo.p Projektplaner – Kern: Konstanten, Hilfen, Daten
    ========================================================= */
-const APP_VERSION = '2.1.0';
+const APP_VERSION = '2.2.0';
 const LS_KEY = 'nexop.planer.v2';
 const LS_V1 = 'projektplaner.daten.v1';
 
@@ -344,7 +376,7 @@ function rel(s) { const n = diffDays(today(), s); if (n === 0) return 'heute'; i
    Zustand
    ========================================================= */
 function defaultSettings() {
-  return { side: 'left', collapsed: false, compact: false, dueDays: 7, upcomingDays: 30, dash: DASH_CARDS.map(([id]) => ({ id, on: true })),
+  return { side: 'left', collapsed: false, compact: false, splash: true, dueDays: 7, upcomingDays: 30, dash: DASH_CARDS.map(([id]) => ({ id, on: true })),
     showWaiting: true, showIce: true, feat: { ice: true, actual: true, pinned: true }, ganttZoom: 'monat', ganttWeekends: true,
     statusView: 'kanban', projView: 'tabelle', savedFilters: [], open: { darst: true, stadien: true } };
 }
@@ -573,9 +605,9 @@ function renderSide() {
   const pinsT = feat('pinned') ? S.tasks.filter(t => t.pinned) : [];
   const t = lastSaved ? new Date(lastSaved).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) : '';
   side.innerHTML = `
-  <div class="brandrow">${col ? `<button class="ibtn brandtog" data-act="toggleSide" aria-label="Seitenleiste ausklappen" data-tip="Ausklappen"><img src="${svgUrl(ICON_SVG)}" alt="nexo.p" style="width:22px;height:23px">${ic('panel', 18)}</button>` : `<img src="${svgUrl(LOGO_SVG)}" alt="nexo.p" style="height:22px;width:100px">
-    <button class="ibtn" data-act="toggleSide" aria-label="Seitenleiste einklappen" title="Einklappen">${ic('panel', 18)}</button>`}</div>
-  <button class="searchbtn" data-act="search" data-tip="Suchen (⌘K)" style="position:relative" aria-label="Suchen">${ic('search', 17)}${col ? '' : '<span>Suchen</span><kbd>⌘K</kbd>'}</button>
+  <div class="brandrow"><button class="brandbtn" data-act="brandClick" aria-label="${col ? 'Seitenleiste ausklappen' : 'Dashboard'}"${col ? ' data-tip="Ausklappen"' : ''}><img class="brandlogo" src="${svgUrl(LOGO_SVG)}" alt="nexo.p">${ic('panel', 18)}</button>
+    <button class="ibtn sidetog" data-act="toggleSide" aria-label="Seitenleiste einklappen" title="Einklappen">${ic('panel', 18)}</button></div>
+  <button class="searchbtn" data-act="search" data-tip="Suchen (⌘K)" style="position:relative" aria-label="Suchen">${ic('search', 17)}<span class="lbl">Suchen</span><kbd class="lbl">⌘K</kbd></button>
   <div class="grp">${NAV.map(([v, l, i]) => `<a class="nav ${navOn(v) ? 'on' : ''}" href="#/${v}" data-tip="${l}">${ic(i, 18)}<span>${l}</span></a>`).join('')}</div>
   <div class="grp"><div class="sechead"><span>Schnellzugriff</span></div>
     <button class="nav" data-act="newProject" data-tip="Neues Projekt (N)">${ic('pluscircle', 18)}<span>Neues Projekt</span><span class="k">N</span></button>
@@ -1236,6 +1268,7 @@ VIEWS.einstellungen = () => {
   const st = S.settings;
   const darst = () => srow('Seitenleiste', `<div class="seg sm"><button class="${st.side === 'left' ? 'on' : ''}" data-act="setSide" data-v="left">Links</button><button class="${st.side === 'right' ? 'on' : ''}" data-act="setSide" data-v="right">Rechts</button></div>`, 'Standard: links')
     + srow('Seitenleiste eingeklappt', tog(st.collapsed, 'toggleSetting', 'data-k="collapsed"'), 'Nur Icons, Namen beim Darüberfahren')
+    + srow('Startanimation', tog(st.splash !== false, 'toggleSetting', 'data-k="splash"'), 'Kurzes nexo.p-Logo beim Öffnen der App')
     + srow('Kompakte Zeilen', tog(st.compact, 'toggleSetting', 'data-k="compact"'), 'Zeitplan zeigt mehr Projekte auf einmal');
   const stadien = () => S.stages.map((s, i) => `<div class="srow" style="gap:8px;justify-content:flex-start">
       <button class="ibtn" data-act="stageMove" data-id="${s.id}" data-d="-1" ${i === 0 ? 'disabled style="opacity:.25"' : ''} aria-label="Nach oben">${ic('up', 14)}</button><button class="ibtn" data-act="stageMove" data-id="${s.id}" data-d="1" ${i === S.stages.length - 1 ? 'disabled style="opacity:.25"' : ''} aria-label="Nach unten">${ic('down', 14)}</button>
@@ -1353,7 +1386,13 @@ function moveProjectToStage(p, sid) { if (p.stageId === sid) return false; p.sta
 
 const ACT = {
   fabMenu: el => openPop(el, () => `<button class="mi" data-act="newProject">${ic('pluscircle', 15)}Neues Projekt</button><button class="mi" data-act="newTask">${ic('plustask', 15)}Neue Aufgabe</button><button class="mi" data-act="newClient">${ic('userplus', 15)}Neuer Kunde</button>`),
-  toggleSide: () => { S.settings.collapsed = !S.settings.collapsed; commit(); },
+  toggleSide: () => {
+    S.settings.collapsed = !S.settings.collapsed; save();
+    $('#sidetip')?.classList.add('hidden');
+    const side = $('#side'); side.classList.toggle('collapsed', S.settings.collapsed);
+    clearTimeout(ui.sideT); ui.sideT = setTimeout(render, 330);
+  },
+  brandClick: () => { if (S.settings.collapsed) ACT.toggleSide(); else go('#/dashboard'); },
   search: () => openSearch(),
   searchGo: el => searchGo(+el.dataset.i),
   newProject: el => dlgNewProject({ stageId: el.dataset.stage, clientId: el.dataset.client }),
