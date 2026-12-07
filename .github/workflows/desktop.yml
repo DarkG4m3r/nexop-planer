@@ -1,10 +1,12 @@
 # Baut die Desktop-Apps (macOS .dmg, Windows .exe) und hängt sie an ein GitHub-Release.
-# Start: Tag "v…" pushen (z. B. v2.0.0).
+# Start: automatisch, wenn sich tauri/ ändert (Version in tauri.conf.json erhöhen), oder von Hand unter Actions › Desktop-Apps › „Run workflow“.
 name: Desktop-Apps
 
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+    paths: ['tauri/**', '.github/workflows/desktop.yml']
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -43,8 +45,8 @@ jobs:
         with:
           projectPath: tauri
           tauriScript: npm run tauri
-          tagName: ${{ github.ref_name }}
-          releaseName: 'nexo.p Projektplaner ${{ github.ref_name }}'
+          tagName: v__VERSION__
+          releaseName: 'nexo.p Projektplaner v__VERSION__'
           releaseBody: |
             Mac: die .dmg herunterladen, öffnen und die App in „Programme“ ziehen. Beim ersten Start: Systemeinstellungen › Datenschutz & Sicherheit › „Trotzdem öffnen“.
             Windows: die …setup.exe herunterladen und ausführen. Bei der SmartScreen-Warnung „Weitere Informationen › Trotzdem ausführen“.
